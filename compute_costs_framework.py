@@ -42,7 +42,7 @@ st.markdown("""
             margin-bottom: 10px !important;
         }
     </style>
-""", unsafe_transform=True)
+""", unsafe_allow_html=True)
 
 # 2. Main Locked Header Title (Sub-caption deleted, spacing reduced)
 st.title("📊 Framework for Compute Costs Budgeting & Monitoring")
@@ -55,7 +55,7 @@ main_left, main_right = st.columns([1.1, 2], gap="large")
 # ==========================================
 with main_left:
     # 3. Reduced font size matching right side
-    st.markdown('<p class="custom-section-header">📋 Inputs for Budgeting</p>', unsafe_transform=True)
+    st.markdown('<p class="custom-section-header">📋 Inputs for Budgeting</p>', unsafe_allow_html=True)
     
     with st.expander("🏢 1. Firmographics & Strategy Context", expanded=True):
         revenue = st.slider("Annual Revenue ($M)", 10, 500, 50, step=5)
@@ -70,10 +70,10 @@ with main_left:
         u_poc = st.number_input("Active PoC/Pilot Cost ($/mo)", value=300.00, step=50.00)
 
     with st.expander("⚡ 3. Operational Delivery Volumes", expanded=True):
-        saas_users = st.sidebar.number_input("Active Multi-Tenant Users", value=15000, step=1000, key="saas_u")
-        dedicated_clients = st.sidebar.number_input("Dedicated Single-Tenant Clients", value=15, step=1, key="ded_c")
-        concurrent_pocs = st.sidebar.number_input("Concurrent Client PoCs / Pilots", value=4, step=1, key="pocs")
-        engineers = st.sidebar.number_input("R&D / Delivery Engineers", value=60, step=5, key="engs")
+        saas_users = st.number_input("Active Multi-Tenant Users", value=15000, step=1000, key="saas_u")
+        dedicated_clients = st.number_input("Dedicated Single-Tenant Clients", value=15, step=1, key="ded_c")
+        concurrent_pocs = st.number_input("Concurrent Client PoCs / Pilots", value=4, step=1, key="pocs")
+        engineers = st.number_input("R&D / Delivery Engineers", value=60, step=5, key="engs")
         
         data_intensity = st.selectbox("Platform Data Profile", ["Low (1.0x)", "Medium (1.3x)", "High (1.8x)"], index=1)
         hygiene = st.selectbox("Environment Hygiene Discipline", ["High (Auto-shutdown)", "Medium (Manual cleanups)", "Low (Always-on 24/7)"], index=1)
@@ -130,7 +130,7 @@ uncommitted_risk_capital = on_demand_cogs * buffer
 # ==========================================
 with main_right:
     # 3. Matched Section Header Size
-    st.markdown('<p class="custom-section-header">💻 Compute Costs Dashboard</p>', unsafe_transform=True)
+    st.markdown('<p class="custom-section-header">💻 Compute Costs Dashboard</p>', unsafe_allow_html=True)
     
     # Row 1: Top-Line summary tiles
     kpi1, kpi2, kpi3 = st.columns(3)
@@ -144,7 +144,7 @@ with main_right:
     
     with dash_cfo:
         # 5. Changed title text and compressed font sizing
-        st.markdown('<p class="custom-sub-header">🏦 CFO Suite</p>', unsafe_transform=True)
+        st.markdown('<p class="custom-sub-header">🏦 CFO Suite</p>', unsafe_allow_html=True)
         
         cfo1, cfo2 = st.columns(2)
         cfo1.metric("Production COGS", f"${total_cogs_compute:,.0f}")
@@ -153,13 +153,13 @@ with main_right:
         st.metric("On-Demand Pricing Risk", f"${uncommitted_risk_capital:,.0f}")
         
         recommended_gm = 45.0 + (biz_mix / 100.0) * 35.0
-        st.write(f"📈 *SaaS Base Production:* `${base_saas_cogs * buffer:,.0f}`")
-        st.write(f"🏢 *Dedicated Environment Tiers:* `${base_dedicated_cogs * buffer:,.0f}`")
+        st.write(f"📈 *SaaS Base Production:* `${raw_saas_cogs * buffer:,.0f}`")
+        st.write(f"🏢 *Dedicated Environment Tiers:* `${raw_dedicated_cogs * buffer:,.0f}`")
         st.caption(f"💡 *Target Gross Margin Floor:* **{recommended_gm:.1f}%**")
 
     with dash_cto:
         # 5. Changed title text and compressed font sizing
-        st.markdown('<p class="custom-sub-header">⚙️ CTO Suite</p>', unsafe_transform=True)
+        st.markdown('<p class="custom-sub-header">⚙️ CTO Suite</p>', unsafe_allow_html=True)
         
         cto1, cto2 = st.columns(2)
         cto1.metric("Unit Cost-to-Serve", f"${unit_cost_to_serve:.2f}")
